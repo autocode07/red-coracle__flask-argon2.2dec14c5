@@ -1,0 +1,2 @@
+argon2_cffi>=21.0.0
+Flask>=2.*
