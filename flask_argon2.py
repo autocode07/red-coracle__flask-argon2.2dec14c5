@@ -132,14 +132,6 @@ class Argon2(object):
         self.salt_len = self.salt_len or self._salt_len
         self.encoding = self.encoding or self._encoding
 
-        if app is not None:
-            self.time_cost = app.config.get('ARGON2_TIME_COST', self.time_cost)
-            self.memory_cost = app.config.get('ARGON2_MEMORY_COST', self.memory_cost)
-            self.parallelism = app.config.get('ARGON2_PARALLELISM', self.parallelism)
-            self.hash_len = app.config.get('ARGON2_HASH_LENGTH', self.hash_len)
-            self.salt_len = app.config.get('ARGON2_SALT_LENGTH', self.salt_len)
-            self.encoding = app.config.get('ARGON2_ENCODING', self.encoding)
-
         self.ph = argon2.PasswordHasher(self.time_cost,
                                         self.memory_cost,
                                         self.parallelism,
