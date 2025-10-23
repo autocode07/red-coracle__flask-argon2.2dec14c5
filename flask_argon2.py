@@ -59,7 +59,7 @@ def check_password_hash(pw_hash, password):
     return Argon2().check_password_hash(pw_hash, password)
 
 
-class Argon2(object):
+class Argon2():
     '''
     Argon2 class container for password hashing and checking logic using
     argon2, of course. This class may be used to intialize your Flask app
