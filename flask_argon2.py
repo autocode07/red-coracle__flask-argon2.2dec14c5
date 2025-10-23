@@ -161,7 +161,7 @@ class Argon2(object):
         return self.ph.hash(password)
 
     def check_password_hash(self, pw_hash, password):
-        '''Tests a password hash against a candidate password. The candidate
+        """Tests a password hash against a candidate password. The candidate
         password is first hashed and then subsequently compared in constant
         time to the existing hash. This will either return `True` or `False`.
         Example usage of :class:`check_password_hash` would look something
@@ -170,13 +170,12 @@ class Argon2(object):
             argon2.check_password_hash(pw_hash, 'secret') # returns True
         :param pw_hash: The hash to be compared against.
         :param password: The password to compare.
-        '''
-
+        """
+        if not password:
+            return False
+    
         try:
-            return self.ph.verify(pw_hash, password)
-        except VerifyMismatchError:
-            return False
-        except VerificationError:
-            return False
-        except InvalidHash:
+            self.ph.verify(pw_hash, password)
+            return True
+        except (VerifyMismatchError, VerificationError, InvalidHash):
             return False
