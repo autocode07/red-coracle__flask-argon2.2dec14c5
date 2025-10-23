@@ -147,19 +147,6 @@ class Argon2(object):
                                         self.salt_len,
                                         self.encoding)
 
-    def generate_password_hash(self, password):
-        '''Generates a password hash using argon2.
-        Example usage of :class:`generate_password_hash` might look something
-        like this::
-            pw_hash = argon2.generate_password_hash('secret')
-        :param password: The password to be hashed.
-        '''
-
-        if not password:
-            raise ValueError('Password must be non-empty.')
-
-        return self.ph.hash(password)
-
     def check_password_hash(self, pw_hash, password):
         '''Tests a password hash against a candidate password. The candidate
         password is first hashed and then subsequently compared in constant
